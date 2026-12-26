@@ -8,14 +8,14 @@
   document.getElementById('lang').addEventListener('click', function () {
     var next = root.dataset.lang === 'zh' ? 'en' : 'zh';
     root.dataset.lang = next; root.lang = next === 'zh' ? 'zh-CN' : 'en';
-    localStorage.setItem('lang', next);
+    try { localStorage.setItem('lang', next); } catch (_) {}
   });
   function isDark() {
     return root.dataset.theme ? root.dataset.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
   document.getElementById('theme').addEventListener('click', function () {
     var next = isDark() ? 'light' : 'dark';
-    root.dataset.theme = next; localStorage.setItem('theme', next);
+    root.dataset.theme = next; try { localStorage.setItem('theme', next); } catch (_) {}
     paletteChanged();
   });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paletteChanged);
@@ -35,8 +35,10 @@
       a.addEventListener('click', function () { setMenu(false); });
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 734) setMenu(false);
+      if (window.innerWidth > 890) setMenu(false);
     });
+    document.addEventListener('keydown', function(e) { if(e.key==='Escape' && nav.classList.contains('is-open')) { setMenu(false); menu.focus(); } });
+    document.addEventListener('click', function(e) { if(nav.classList.contains('is-open') && !nav.contains(e.target)) setMenu(false); });
   }
   function onScroll() {
     nav.classList.toggle('scrolled', window.scrollY > 8);
@@ -52,7 +54,7 @@
     }, { rootMargin: '-40% 0px -55% 0px' });
     links.forEach(function (a) { var s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
 
-    var els = [].slice.call(document.querySelectorAll('.block h2, .news li, .pub, .cols > div'));
+    var els = reduce ? [] : [].slice.call(document.querySelectorAll('.block h2, .news li, .pub, .cols > div'));
     els.forEach(function (el) { el.classList.add('reveal'); });
     var rv = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } });
@@ -61,19 +63,21 @@
   }
 
   /* ---- figure lightbox ---- */
-  var lbox = document.getElementById('lightbox'), limg = lbox.querySelector('img');
-  function closeLb() { lbox.hidden = true; limg.removeAttribute('src'); document.body.style.overflow = ''; }
+  var lbox = document.getElementById('lightbox'), limg = lbox.querySelector('img'), lclose = lbox.querySelector('button'), lastFocus = null, lastOverflow = '';
+  function closeLb() { if(lbox.hidden)return; lbox.hidden = true; limg.removeAttribute('src'); document.body.style.overflow = lastOverflow; if(lastFocus)lastFocus.focus(); }
   [].forEach.call(document.querySelectorAll('.zoom'), function (b) {
     b.addEventListener('click', function () {
-      limg.src = b.dataset.full; limg.alt = b.querySelector('img').alt; lbox.hidden = false; document.body.style.overflow = 'hidden';
+      lastFocus=b; lastOverflow=document.body.style.overflow; limg.src=b.dataset.full; limg.alt=b.querySelector('img').alt; lbox.hidden=false; document.body.style.overflow='hidden'; lclose.focus();
     });
   });
   lbox.addEventListener('click', closeLb);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lbox.hidden) closeLb(); });
+  document.addEventListener('keydown', function (e) { if(lbox.hidden)return; if(e.key==='Escape')closeLb(); if(e.key==='Tab'){e.preventDefault();lclose.focus();} });
 
   /* ---- avatar placeholder: a small flow field that settles from noise into flow (hidden by a real photo) ---- */
   var canvas = document.getElementById('field');
   var ctx = canvas.getContext('2d');
+  var photo = document.querySelector('.avatar img');
+  function hasPhoto() { return photo && photo.isConnected && photo.complete && photo.naturalWidth>0; }
   var S, parts = [], t = 0, raf = 0, ink, paper;
   function readPalette() {
     var cs = getComputedStyle(root);
@@ -108,65 +112,17 @@
   }
   function loop() { step(); raf = requestAnimationFrame(loop); }
   function paletteChanged() { readPalette(); ctx.globalAlpha = 1; ctx.fillStyle = paper; ctx.fillRect(0, 0, S, S); }
-  function start() { cancelAnimationFrame(raf); if (reduce) { for (var i = 0; i < 300; i++) step(); return; } loop(); }
+  function start() { cancelAnimationFrame(raf); if(hasPhoto())return; if(reduce) { for(var i=0;i<180;i++)step(); return; } loop(); }
+  if(photo){photo.addEventListener('load',function(){cancelAnimationFrame(raf);});photo.addEventListener('error',function(){start();});}
   resize(); start();
   window.addEventListener('resize', function () { resize(); start(); });
   if ('IntersectionObserver' in window && !reduce) {
     new IntersectionObserver(function (es) {
-      cancelAnimationFrame(raf); if (es[0].isIntersecting && !document.hidden) loop();
+      cancelAnimationFrame(raf); if (es[0].isIntersecting && !document.hidden && !hasPhoto()) loop();
     }).observe(canvas);
-    document.addEventListener('visibilitychange', function () { cancelAnimationFrame(raf); if (!document.hidden) loop(); });
+    document.addEventListener('visibilitychange', function () { cancelAnimationFrame(raf); if (!document.hidden && !hasPhoto()) loop(); });
   }
 
-  /* ---- visitor map: only shown if the backend actually answers ---- */
-  var section = document.getElementById('visitors');
-  var fb = {
-    apiKey: 'AIzaSyD8aGgc6CLLJju-g6rNrYXZhQOBcsvhBUo',
-    authDomain: 'codyshen-io.firebaseapp.com',
-    databaseURL: 'https://codyshen-io-default-rtdb.asia-southeast1.firebasedatabase.app',
-    projectId: 'codyshen-io'
-  };
-  function loadScript(src) {
-    return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
-  }
-  function loadCss(href) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l); }
-
-  function initVisitors() {
-    // sequential: firebase-database needs firebase-app to be executed first
-    loadScript('https://www.gstatic.com/firebasejs/8.6.1/firebase-app.js').then(function () {
-      return loadScript('https://www.gstatic.com/firebasejs/8.6.1/firebase-database.js');
-    }).then(function () {
-      firebase.initializeApp(fb);
-      var db = firebase.database();
-      // read first: if rules deny reads we show nothing and write nothing
-      return db.ref('visitors').once('value').then(function (snap) { return { db: db, snap: snap }; });
-    }).then(function (r) {
-      return loadScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js').then(function () {
-        loadCss('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
-        section.hidden = false;
-        document.getElementById('total-visits').textContent = r.snap.numChildren();
-        var cs = {}, ts = {};
-        r.snap.forEach(function (c) { var v = c.val() || {}; if (v.country) cs[v.country] = 1; if (v.city) ts[v.country + '/' + v.city] = 1; });
-        [].forEach.call(document.querySelectorAll('.v-c'), function (e) { e.textContent = Object.keys(cs).length; });
-        [].forEach.call(document.querySelectorAll('.v-t'), function (e) { e.textContent = Object.keys(ts).length; });
-        var map = L.map('map', { worldCopyJump: true, scrollWheelZoom: false }).setView([25, 10], 2);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors', maxZoom: 6 }).addTo(map);
-        r.snap.forEach(function (c) {
-          var v = c.val(); if (!v || typeof v.lat !== 'number') return;
-          L.circleMarker([v.lat, v.lon], { color: '#2b50ff', weight: 1, fillOpacity: .5, radius: 5 }).addTo(map).bindPopup('Visitor from ' + (v.city || '?') + ', ' + (v.country || '?'));
-        });
-        // record this visit (city-level, coordinates rounded to 1 decimal, no IP)
-        if (!sessionStorage.getItem('visited')) {
-          fetch('https://ipinfo.io/json?token=0b130fa67909e2').then(function (x) { return x.json(); }).then(function (g) {
-            var loc = (g.loc || '').split(',');
-            return r.db.ref('visitors').push().set({
-              lat: Math.round(parseFloat(loc[0]) * 10) / 10, lon: Math.round(parseFloat(loc[1]) * 10) / 10,
-              city: g.city || '', region: g.region || '', country: g.country || '', timestamp: new Date().toISOString()
-            });
-          }).then(function () { sessionStorage.setItem('visited', '1'); }).catch(function () {});
-        }
-      });
-    }).catch(function () { /* backend unavailable or read denied: keep the section hidden */ });
-  }
-  if ('requestIdleCallback' in window) requestIdleCallback(initVisitors); else setTimeout(initVisitors, 1500);
+  /* The historical visitor section stays hidden. No automatic location lookup,
+     network tracking, or visitor record writes run on page load. */
 })();
