@@ -139,6 +139,7 @@
     input.addEventListener('input',function(){if(!composing)render();});
     input.addEventListener('keydown',function(e){
       if(e.isComposing||composing||e.keyCode===229)return;
+      if(e.key==='Escape'){e.preventDefault();dialog.close();return;}
       if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();setActive(active+(e.key==='ArrowDown'?1:-1),true);}
       else if(e.key==='Enter'&&active>=0){e.preventDefault();openResult(active);}
     });
