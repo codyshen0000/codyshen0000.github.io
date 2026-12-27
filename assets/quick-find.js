@@ -24,13 +24,13 @@
     {id:'studio',kind:'page',en:'Dashboard',zh:'看板',url:'/studio/',keywords:'dashboard studio 数据 看板'}
   ];
   var publications=[
-    ['itsrn-pp','ITSRN++','Displays 2025 · Continuous super-resolution','SCI2K 10.1016/j.displa.2024.102865 隐式 Transformer 超分'],
-    ['deedsr','DeeDSR','arXiv 2024 · Degradation-aware super-resolution','2404.00661 diffusion 退化感知 超分'],
-    ['scab','SCAB','IJCAI 2024 · Superpixel content aggregation','screen content compression 超像素 屏幕内容 压缩'],
-    ['dec-adapter','Dec-Adapter','ICCV 2023 · Decoder adaptation','decoder adapter screen content compression 屏幕压缩 解码适配器'],
-    ['itsrn','ITSRN','NeurIPS 2021 · Implicit transformer','screen content continuous super-resolution 隐式 Transformer 超分'],
-    ['pcanet','PCANet','JCST 2020 · Reference-guided super-resolution','参考图 引导 超分 channel attention']
-  ].map(function(p){return {id:p[0],kind:'publication',en:p[1],zh:p[1],url:'/#pub-'+p[0],detail:p[2],keywords:p[3]};});
+    ['itsrn-pp','ITSRN++','Displays 2025 · Continuous super-resolution','SCI2K 2210.08812 10.1016/j.displa.2024.102865 隐式 Transformer 超分',"ITSRN++: Stronger and Better Implicit Transformer Network for Screen Content Image Continuous Super-Resolution"],
+    ['deedsr','DeeDSR','arXiv 2024 · Degradation-aware super-resolution','2404.00661 diffusion 退化感知 超分',"DeeDSR: Towards Real-World Image Super-Resolution via Degradation-Aware Stable Diffusion"],
+    ['scab','SCAB','IJCAI 2024 · Superpixel content aggregation','screen content compression 超像素 屏幕内容 压缩',"Efficient Screen Content Image Compression via Superpixel-Based Content Aggregation and Dynamic Feature Fusion"],
+    ['dec-adapter','Dec-Adapter','ICCV 2023 · Decoder adaptation','decoder adapter screen content compression 屏幕压缩 解码适配器',"Dec-Adapter: Exploring Efficient Decoder-Side Adapter for Bridging Screen Content and Natural Image Compression"],
+    ['itsrn','ITSRN','NeurIPS 2021 · Implicit transformer','screen content continuous super-resolution 隐式 Transformer 超分',"Implicit Transformer Network for Screen Content Image Continuous Super-Resolution"],
+    ['pcanet','PCANet','JCST 2020 · Reference-guided super-resolution','参考图 引导 超分 channel attention',"Reference Image Guided Super-Resolution via Progressive Channel Attention Networks"]
+  ].map(function(p){return {id:p[0],kind:'publication',en:p[1],zh:p[1],url:'/#pub-'+p[0],detail:p[2],keywords:p[3],fullTitle:p[4]};});
   function cleanIssues(payload,origin){
     if(!payload||!Array.isArray(payload.issues))return [];
     var seen=new Set(),out=[];
@@ -50,9 +50,9 @@
     if(!q)return items.filter(function(i){return i.kind==='page';}).slice(0,4).concat(items.filter(function(i){return i.kind==='issue';}).slice(0,4));
     return items.map(function(i,index){
       if(day){return i.date&&(day.length===10?i.date===day:i.date.slice(5)===day)?{entry:i,score:1,index:index}:null;}
-      var title=norm([i.en,i.zh].join(' ')),text=norm([title,i.keywords,i.detail,i.date].join(' '));
+      var labels=[i.en,i.zh,i.fullTitle].map(norm).filter(Boolean),title=labels.join(' '),text=norm([title,i.keywords,i.detail,i.date].join(' '));
       if(!terms.every(function(term){return text.indexOf(term)!==-1;}))return null;
-      var score=(title===q?10:title.indexOf(q)!==-1?5:0)+terms.filter(function(t){return title.indexOf(t)!==-1;}).length*2;
+      var score=(labels.includes(q)?10:labels.some(function(label){return label.indexOf(q)!==-1;})?5:0)+terms.filter(function(t){return title.indexOf(t)!==-1;}).length*2;
       return {entry:i,score:score,index:index};
     }).filter(Boolean).sort(function(a,b){return b.score-a.score||a.index-b.index;}).map(function(x){return x.entry;});
   }

@@ -21,6 +21,11 @@ const cases=[
  ['2612.27231',['issue-2026-12-18']],
  ['DaCapo 视频生成',['issue-2026-12-26']],
  ['unmatchedzzz',[]],
+ ['ITSRN',['itsrn','itsrn-pp']],
+ ['ITSRN++',['itsrn-pp']],
+ ['2210.08812',['itsrn-pp']],
+ ['Implicit Transformer Network for Screen Content Image Continuous Super-Resolution',['itsrn','itsrn-pp']],
+ ['Degradation-Aware Stable Diffusion',['deedsr']],
  ['SCAB',['scab']],
  ['Dec-Adapter',['dec-adapter']],
  ['', ['home','archive','papers','experience','issue-2026-12-27','issue-2026-12-26','issue-2026-12-18']]
@@ -28,4 +33,4 @@ const cases=[
 for(const [value,expected] of cases)assert.deepEqual(q.search(items,value).map(x=>x.id),expected,value);
 assert.equal(q.cleanIssues(null,origin).length,0);
 assert.deepEqual(q.search(q.pages,'research').map(x=>x.id),['archive']);
-console.log('Quick find: 14 cases passed');
+console.log('Quick find: 19 cases passed');
