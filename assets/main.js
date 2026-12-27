@@ -35,7 +35,7 @@
       a.addEventListener('click', function () { setMenu(false); });
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 890) setMenu(false);
+      if (window.innerWidth > 960) setMenu(false);
     });
     document.addEventListener('keydown', function(e) { if(e.key==='Escape' && nav.classList.contains('is-open')) { setMenu(false); menu.focus(); } });
     document.addEventListener('click', function(e) { if(nav.classList.contains('is-open') && !nav.contains(e.target)) setMenu(false); });

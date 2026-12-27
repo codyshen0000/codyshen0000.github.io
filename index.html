@@ -25,6 +25,7 @@
       d.dataset.lang = l; d.lang = l === 'zh' ? 'zh-CN' : 'en';
     })();
   </script>
+  <link rel="stylesheet" href="/assets/quick-find.css?v=20261227b">
 </head>
 <body>
   <a class="ds-skip skip" href="#main"><span class="en">Skip to content</span><span class="zh">跳到正文</span></a>
@@ -43,6 +44,8 @@
         <a href="https://codyshen0000.github.io/studio/"><span class="en">Dashboard</span><span class="zh">看板</span></a>
       </nav>
       <div class="ds-nav-tools tools">
+        <button type="button" class="qf-trigger qf-icon" data-quick-find hidden aria-label="Search / 搜索" aria-keyshortcuts="Control+K Meta+K" title="Search / 搜索"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg></button>
+
         <button id="lang" type="button" aria-label="Switch language / 切换语言"><span class="en">中文</span><span class="zh">EN</span></button>
         <button id="theme" type="button" aria-label="Toggle theme"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
         <button class="ds-nav-menu" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
@@ -99,6 +102,7 @@
     <section class="ds-section home-library" id="research" aria-labelledby="research-heading">
       <div class="ds-wrap">
         <header class="ds-section-header home-library-head"><div><p class="home-eyebrow">READ · LEARN · EXPLORE</p><h2 class="ds-section-title" id="research-heading"><span class="en">Research library</span><span class="zh">研究与知识库</span></h2></div><a class="home-feature-all" href="/blog/research/"><span class="en">Browse all research</span><span class="zh">浏览完整归档</span> ↗</a></header>
+        <button type="button" class="qf-trigger qf-wide" data-quick-find hidden aria-label="Search research / 搜索论文" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><span class="en">Search papers, topics or dates…</span><span class="zh">搜索论文、研究方向、arXiv ID 或日期…</span><kbd>Ctrl / ⌘ K</kbd></button>
         <div id="recent-research" class="home-recent-list" hidden aria-label="Recent research notes"></div>
         <div class="home-resource-grid">
           <a href="/blog/research/" class="home-resource"><span class="home-resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a1 1 0 0 1 1-1h10l5 5v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M14 4v6h6M8 14h8M8 17h6"/></svg></span><div><h3><span class="en">Research notes</span><span class="zh">论文精读</span></h3><p><span class="en">Methods, figures, benchmarks</span><span class="zh">方法、原图、实验与复现</span></p></div><span class="home-resource-arrow" aria-hidden="true">↗</span></a>
@@ -116,7 +120,7 @@
           <a class="ds-btn-link h-aside" href="https://scholar.google.com/citations?user=Pbmzy08AAAAJ" target="_blank" rel="noopener"><span class="en">full list on Google Scholar</span><span class="zh">完整列表见 Google Scholar</span></a>
         </header>
 
-        <article class="pub ds-card">
+        <article class="pub ds-card" id="pub-itsrn-pp">
           <button class="thumb zoom" type="button" data-full="assets/img/itsrnpp.jpg" aria-label="Enlarge figure"><img src="assets/img/itsrnpp.jpg" width="464" height="290" alt="ITSRN++ visual comparison of continuous magnification up to x64.7" loading="lazy"></button>
           <div class="pub-body">
             <p class="venue"><span class="ds-tag badge j">Displays 2025</span><span class="kind"><span class="en">Journal</span><span class="zh">期刊</span></span></p>
@@ -132,7 +136,7 @@
           </div>
         </article>
 
-        <article class="pub ds-card">
+        <article class="pub ds-card" id="pub-deedsr">
           <button class="thumb zoom" type="button" data-full="assets/img/deedsr.jpg" aria-label="Enlarge figure"><img src="assets/img/deedsr.jpg" width="464" height="290" alt="DeeDSR versus StableSR under light, medium and heavy degradation" loading="lazy"></button>
           <div class="pub-body">
             <p class="venue"><span class="ds-chip badge p">arXiv 2024</span><span class="kind"><span class="en">Preprint</span><span class="zh">预印本</span></span></p>
@@ -148,7 +152,7 @@
           </div>
         </article>
 
-        <article class="pub ds-card">
+        <article class="pub ds-card" id="pub-scab">
           <button class="thumb zoom" type="button" data-full="assets/img/scab.jpg" aria-label="Enlarge figure"><img src="assets/img/scab.jpg" width="464" height="290" alt="Framework of the superpixel-based screen content image compression network" loading="lazy"></button>
           <div class="pub-body">
             <p class="venue"><span class="ds-tag badge c">IJCAI 2024</span><span class="kind"><span class="en">Conference</span><span class="zh">会议</span></span></p>
@@ -164,7 +168,7 @@
           </div>
         </article>
 
-        <article class="pub ds-card">
+        <article class="pub ds-card" id="pub-dec-adapter">
           <button class="thumb zoom" type="button" data-full="assets/img/dec-adapter.jpg" aria-label="Enlarge figure"><img src="assets/img/dec-adapter.jpg" width="464" height="290" alt="Four ways to attach Dec-Adapter to a ResBlock and the adapter architecture" loading="lazy"></button>
           <div class="pub-body">
             <p class="venue"><span class="ds-tag badge c">ICCV 2023</span><span class="kind"><span class="en">Conference</span><span class="zh">会议</span></span></p>
@@ -180,7 +184,7 @@
           </div>
         </article>
 
-        <article class="pub ds-card">
+        <article class="pub ds-card" id="pub-itsrn">
           <button class="thumb zoom" type="button" data-full="assets/img/itsrn.jpg" aria-label="Enlarge figure"><img src="assets/img/itsrn.jpg" width="464" height="290" alt="ITSRN versus Bicubic, MetaSR and LIIF at continuous magnifications" loading="lazy"></button>
           <div class="pub-body">
             <p class="venue"><span class="ds-tag badge c">NeurIPS 2021</span><span class="kind"><span class="en">Conference</span><span class="zh">会议</span></span></p>
@@ -196,7 +200,7 @@
           </div>
         </article>
 
-        <article class="pub ds-card">
+        <article class="pub ds-card" id="pub-pcanet">
           <button class="thumb zoom" type="button" data-full="assets/img/pcanet.jpg" aria-label="Enlarge figure"><img src="assets/img/pcanet.jpg" width="464" height="290" alt="Framework of PCANet" loading="lazy"></button>
           <div class="pub-body">
             <p class="venue"><span class="ds-tag badge j">JCST 2020</span><span class="kind"><span class="en">Journal</span><span class="zh">期刊</span></span></p>
@@ -284,7 +288,8 @@
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Publication figure / 论文图示" hidden><img alt=""><button type="button" aria-label="Close">×</button></div>
 
-  <script src="assets/main.js?v=20261227" defer></script>
+  <script src="assets/main.js?v=20261227b" defer></script>
   <script src="assets/research-feed.js?v=20261227" defer></script>
+  <script src="/assets/quick-find.js?v=20261227b" defer></script>
 </body>
 </html>
