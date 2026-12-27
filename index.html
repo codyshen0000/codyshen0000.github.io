@@ -170,11 +170,11 @@
             <p class="venue"><span class="ds-tag badge c">ICCV 2023</span><span class="kind"><span class="en">Conference</span><span class="zh">会议</span></span></p>
             <h3>Dec-Adapter: Exploring Efficient Decoder-Side Adapter for Bridging Screen Content and Natural Image Compression</h3>
             <p class="authors"><b>Sheng Shen</b>, Huanjing Yue, Jingyu Yang</p>
-            <p class="tldr"><span class="en">A tiny decoder-side adapter lets a natural-image codec compress screen content well, at very low extra cost.</span><span class="zh">解码端的轻量适配器，以很低的额外代价让自然图像编码器高效压缩屏幕内容。</span></p>
+            <p class="tldr"><span class="en">Fits a small decoder adapter per image to improve screen-content compression, transmitting its quantized weights with the bitstream.</span><span class="zh">逐图拟合轻量解码适配器，提升屏幕内容压缩效果，并将量化后的适配参数随码流传输。</span></p>
             <details>
               <summary><span class="en">Details</span><span class="zh">详情</span></summary>
-              <p class="en">Dec-Adapter freezes a codec pretrained on natural images and tunes only a small depth-wise / point-wise bottleneck attached to the decoder's residual blocks; its few parameters are transmitted along with the bitstream.</p>
-              <p class="zh">冻结在自然图像上预训练的编码器，只训练挂在解码端残差块上的小型深度卷积/逐点卷积瓶颈结构，少量参数随码流一起传输。</p>
+              <p class="en">With the pretrained codec frozen, encoding first refines the image latent, then optimizes a small depth-wise / point-wise decoder adapter for that image. The quantized adapter parameters travel with the image bitstream.</p>
+              <p class="zh">冻结预训练编解码器，编码时先优化图像潜变量，再针对该图拟合解码端小型深度卷积/逐点卷积适配器；量化后的参数随图像码流传输。</p>
             </details>
             <p class="pills"><a class="ds-btn-link" href="https://openaccess.thecvf.com/content/ICCV2023/papers/Shen_Dec-Adapter_Exploring_Efficient_Decoder-Side_Adapter_for_Bridging_Screen_Content_and_ICCV_2023_paper.pdf" target="_blank" rel="noopener">Paper</a></p>
           </div>
@@ -255,7 +255,7 @@
           <li><time>2024.11</time><span class="en"><strong>ITSRN++</strong> published in <em>Displays</em> (Elsevier), vol. 86.</span><span class="zh"><strong>ITSRN++</strong> 发表于 <em>Displays</em>（Elsevier）第 86 卷。</span></li>
           <li class="top"><time>2024.08</time><span><span class="ds-tag conf">IJCAI 2024</span><span class="en"><strong>SCAB</strong> on efficient screen-content image compression, presented in Jeju.</span><span class="zh"><strong>SCAB</strong>：高效屏幕内容图像压缩（济州）。</span></span></li>
           <li><time>2024.06</time><span class="en">PhD from Tianjin University; joined Kunlun Tech (昆仑万维).</span><span class="zh">天津大学博士毕业，加入昆仑万维。</span></li>
-          <li><time>2024.03</time><span class="en"><strong>DeeDSR</strong> released on arXiv.</span><span class="zh"><strong>DeeDSR</strong> 上线 arXiv。</span></li>
+          <li><time>2024.03</time><span class="en"><strong>DeeDSR</strong> submitted to arXiv.</span><span class="zh"><strong>DeeDSR</strong> 提交至 arXiv。</span></li>
           <li class="top"><time>2023.10</time><span><span class="ds-tag conf">ICCV 2023</span><span class="en"><strong>Dec-Adapter</strong> on bridging screen-content and natural-image compression, presented in Paris.</span><span class="zh"><strong>Dec-Adapter</strong>：衔接屏幕内容与自然图像压缩（巴黎）。</span></span></li>
           <li class="top"><time>2021.12</time><span><span class="ds-tag conf">NeurIPS 2021</span><span class="en"><strong>ITSRN</strong> on continuous screen-content image super-resolution.</span><span class="zh"><strong>ITSRN</strong>：屏幕内容图像连续超分辨率。</span></span></li>
         </ul>
