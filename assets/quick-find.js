@@ -18,7 +18,6 @@
     {id:'archive',kind:'page',en:'Research archive',zh:'每日论文精选',url:'/blog/research/',keywords:'research papers notes 全部精选 研究归档 论文库'},
     {id:'papers',kind:'page',en:'Selected publications',zh:'代表性论文',url:'/#papers',keywords:'publications papers articles 论文 发表'},
     {id:'experience',kind:'page',en:'Experience & education',zh:'经历与教育',url:'/#experience',keywords:'career education work 学历 工作 经历'},
-    {id:'news',kind:'page',en:'News',zh:'动态',url:'/#news',keywords:'news updates 动态'},
     {id:'blog',kind:'page',en:'Technical blog',zh:'技术博客',url:'/blog/',keywords:'engineering notes 博客'},
     {id:'trends',kind:'page',en:'AI frontier trends',zh:'AI 前沿趋势',url:'/ai-frontier-trends/',keywords:'trends models 行业前沿'},
     {id:'studio',kind:'page',en:'Dashboard',zh:'看板',url:'/studio/',keywords:'dashboard studio 数据 看板'}
@@ -26,10 +25,10 @@
   var publications=[
     ['itsrn-pp','ITSRN++','Displays 2025 · Continuous super-resolution','SCI2K 2210.08812 10.1016/j.displa.2024.102865 隐式 Transformer 超分',"ITSRN++: Stronger and Better Implicit Transformer Network for Screen Content Image Continuous Super-Resolution"],
     ['deedsr','DeeDSR','arXiv 2024 · Degradation-aware super-resolution','2404.00661 diffusion 退化感知 超分',"DeeDSR: Towards Real-World Image Super-Resolution via Degradation-Aware Stable Diffusion"],
-    ['scab','SCAB','IJCAI 2024 · Superpixel content aggregation','screen content compression 超像素 屏幕内容 压缩',"Efficient Screen Content Image Compression via Superpixel-Based Content Aggregation and Dynamic Feature Fusion"],
+    ['scab','SCAB','IJCAI 2024 · Superpixel content aggregation','10.24963/ijcai.2024/134 screen content compression 超像素 屏幕内容 压缩',"Efficient Screen Content Image Compression via Superpixel-Based Content Aggregation and Dynamic Feature Fusion"],
     ['dec-adapter','Dec-Adapter','ICCV 2023 · Decoder adaptation','decoder adapter screen content compression 屏幕压缩 解码适配器',"Dec-Adapter: Exploring Efficient Decoder-Side Adapter for Bridging Screen Content and Natural Image Compression"],
-    ['itsrn','ITSRN','NeurIPS 2021 · Implicit transformer','screen content continuous super-resolution 隐式 Transformer 超分',"Implicit Transformer Network for Screen Content Image Continuous Super-Resolution"],
-    ['pcanet','PCANet','JCST 2020 · Reference-guided super-resolution','参考图 引导 超分 channel attention',"Reference Image Guided Super-Resolution via Progressive Channel Attention Networks"]
+    ['itsrn','ITSRN','NeurIPS 2021 · Implicit transformer','2112.06174 screen content continuous super-resolution 隐式 Transformer 超分',"Implicit Transformer Network for Screen Content Image Continuous Super-Resolution"],
+    ['pcanet','PCANet','JCST 2020 · Reference-guided super-resolution','10.1007/s11390-020-0270-3 基于渐进式通道注意力网络的参考图引导超分辨率研究 参考图 引导 超分 channel attention',"Reference Image Guided Super-Resolution via Progressive Channel Attention Networks"]
   ].map(function(p){return {id:p[0],kind:'publication',en:p[1],zh:p[1],url:'/#pub-'+p[0],detail:p[2],keywords:p[3],fullTitle:p[4]};});
   function cleanIssues(payload,origin){
     if(!payload||!Array.isArray(payload.issues))return [];

@@ -33,4 +33,9 @@ const cases=[
 for(const [value,expected] of cases)assert.deepEqual(q.search(items,value).map(x=>x.id),expected,value);
 assert.equal(q.cleanIssues(null,origin).length,0);
 assert.deepEqual(q.search(q.pages,'research').map(x=>x.id),['archive']);
-console.log('Quick find: 19 cases passed');
+assert.equal(q.pages.some(i=>i.url==='/#news'),false);
+assert.equal(q.search(items,'2112.06174')[0].id,'itsrn');
+assert.equal(q.search(items,'10.24963/ijcai.2024/134')[0].id,'scab');
+assert.equal(q.search(items,'10.1007/s11390-020-0270-3')[0].id,'pcanet');
+assert.equal(q.search(items,'10.24963/ijcai.2020/649').length,0);
+console.log('Quick find: 24 cases passed');
