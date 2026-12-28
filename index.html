@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="ds-page" data-lang="en">
+<html lang="en" class="ds-page home-editorial" data-lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230071e3'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-weight='600' fill='white'%3E沈%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/ds.css">
-  <link rel="stylesheet" href="assets/style.css?v=20261227">
+  <link rel="stylesheet" href="assets/home-editorial.css?v=20261228a">
   <script>
     // set theme + language before first paint to avoid flashing
     (function () {
@@ -34,9 +34,9 @@
     <div class="ds-nav-inner">
       <a class="ds-nav-brand brand" href="#top" aria-label="沈盛 Shen Sheng"><span class="cn">沈盛</span><span class="en-name">Shen Sheng</span></a>
       <nav class="ds-nav-links" id="nav-links" aria-label="Primary">
-        <a class="home-nav-research" href="/blog/research/"><span class="en">Research</span><span class="zh">论文精选</span></a>
-        <a href="#news"><span class="en">News</span><span class="zh">动态</span></a>
         <a href="#papers"><span class="en">Papers</span><span class="zh">论文</span></a>
+        <a class="home-nav-research" href="/blog/research/"><span class="en">Research notes</span><span class="zh">论文精选</span></a>
+        <a href="#news"><span class="en">News</span><span class="zh">动态</span></a>
         <a href="#experience"><span class="en">Experience</span><span class="zh">经历</span></a>
         <span class="ds-nav-sep sep" aria-hidden="true"></span>
         <a href="https://codyshen0000.github.io/blog/"><span class="en">Blog</span><span class="zh">博客</span></a>
@@ -54,61 +54,38 @@
   </header>
 
   <main id="main">
-    <!-- INTRO: who, where, what, how to reach — all above the fold -->
     <section class="ds-hero intro" id="top">
       <div class="ds-wrap hero-grid">
         <div class="home-profile">
-        <div class="avatar">
+          <div class="identity-line"><div class="avatar">
           <canvas id="field" width="176" height="176"></canvas>
           <span class="monogram">沈</span>
           <img src="assets/img/avatar.jpg" width="176" height="176" alt="Shen Sheng" onerror="this.remove()">
-        </div>
-        <div class="intro-text">
-          <p class="home-eyebrow"><span class="en">RESEARCHER · VISUAL INTELLIGENCE</span><span class="zh">研究者 · 视觉智能</span></p>
-          <h1 class="ds-hero-title"><span class="en">Shen Sheng <span class="alt">沈盛</span></span><span class="zh">沈盛 <span class="alt">Shen Sheng</span></span></h1>
-          <p class="ds-hero-sub role">
-            <span class="en">Hithink RoyalFlush AI Research Institute <span class="amp">&amp;</span> Postdoctoral Fellow, Zhejiang University <span class="muted">(advisor: Jiming Chen)</span></span>
-            <span class="zh">同花顺 AI 研究院 <span class="amp">&amp;</span> 浙江大学博士后 <span class="muted">（导师：陈积明）</span></span>
-          </p>
-          <p class="bio en">Current research interests: <strong>multimodal generation and editing</strong>. I received my PhD from Tianjin University in 2024, advised by Jingyu Yang and Huanjing Yue, and previously worked on AIGC and LLMs at Kunlun Tech, Qiyuan Lab and Baidu.</p>
-          <p class="bio zh">目前兴趣方向：<strong>多模态生成和编辑</strong>。2024 年博士毕业于天津大学，导师为杨敬钰、岳焕景；此前在昆仑万维、启元实验室、百度从事 AIGC 与大模型相关工作。</p>
-          <ul class="links-row ds-hero-actions ds-link-pills">
+        </div><div><p class="identity-label"><span class="en">AI Researcher</span><span class="zh">人工智能研究者</span></p><p class="identity-location"><span class="en">Zhejiang University · Hithink RoyalFlush</span><span class="zh">浙江大学 · 同花顺 AI 研究院</span></p></div></div>
+          <div class="intro-text">
+            <h1 class="ds-hero-title"><span class="en">Shen Sheng <span class="alt">沈盛</span></span><span class="zh">沈盛 <span class="alt">Shen Sheng</span></span></h1>
+            <p class="hero-focus"><span class="en">Multimodal generation<br>and editing.</span><span class="zh">多模态生成与编辑。</span></p>
+            <p class="bio en">Postdoctoral fellow at Zhejiang University (advisor: Jiming Chen) and researcher at Hithink RoyalFlush AI Research Institute. PhD, Tianjin University (2024), advised by Jingyu Yang and Huanjing Yue.</p>
+            <p class="bio zh">浙江大学博士后（导师：陈积明），同花顺 AI 研究院研究者。2024 年博士毕业于天津大学，导师为杨敬钰、岳焕景。</p>
+            <div class="hero-actions"><a class="hero-primary" href="#papers"><span class="en">Selected work</span><span class="zh">代表性研究</span><span aria-hidden="true">↓</span></a><a class="hero-secondary" href="/blog/research/"><span class="en">Research notes</span><span class="zh">论文精选</span> ↗</a></div>
+            <ul class="links-row ds-hero-actions ds-link-pills">
             <li><a class="ds-link-pill link-pill" href="mailto:codyshens@tju.edu.cn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Email</span></a></li>
             <li><a class="ds-link-pill link-pill" href="https://scholar.google.com/citations?user=Pbmzy08AAAAJ" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span>Scholar</span></a></li>
             <li><a class="ds-link-pill link-pill" href="https://github.com/codyshen0000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>GitHub</span></a></li>
-            <li><a class="ds-link-pill link-pill" href="https://codyshen0000.github.io/blog/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg><span><span class="en">Blog</span><span class="zh">博客</span></span></a></li>
-            <li><a class="ds-link-pill link-pill" href="https://codyshen0000.github.io/ai-frontier-trends/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg><span><span class="en">AI Frontier Trends</span><span class="zh">AI 前沿趋势</span></span></a></li>
+            
+            
           </ul>
-          <blockquote class="ds-quote quote">
-            <p>“Art does not reproduce the visible; rather, it makes visible.”</p>
-            <footer>— Paul Klee, <cite>Creative Credo</cite>, 1920</footer>
-          </blockquote>
-        </div>
-        </div>
-        <aside class="home-research-feature" aria-labelledby="latest-research-heading">
-          <div class="home-feature-top"><span class="home-feature-label"><span class="home-dot"></span><span class="en">RESEARCH NOTES</span><span class="zh">研究笔记</span></span><a class="home-feature-all" href="/blog/research/"><span class="en">All issues</span><span class="zh">全部精选</span> <span aria-hidden="true">↗</span></a></div>
-          <div id="featured-research">
-            <div class="home-feature-visual" id="featured-visual" hidden><a id="featured-figure-link" href="/blog/research/"><img id="featured-image" alt="" width="560" height="260" loading="eager" decoding="async"></a><p id="featured-caption" class="home-figure-caption"></p></div>
-            <p class="home-feature-date" id="featured-date"><span class="en">Curated technical reading</span><span class="zh">研究精读</span></p>
-            <h2 id="latest-research-heading"><a id="featured-title" href="/blog/research/"><span class="en">Generative models, examined in depth.</span><span class="zh">生成模型研究 · 每日论文精选</span></a></h2>
-            <p class="home-feature-summary en">Original paper figures, verified experiments and practical insights.</p><p class="home-feature-summary zh">原论文方法图、真实实验数据与可复验的思路。</p>
-            <div class="home-feature-tags" id="featured-tags"></div>
-            <a class="home-feature-cta" id="featured-link" href="/blog/research/"><span class="en">Read research notes</span><span class="zh">阅读论文精选</span><span aria-hidden="true">→</span></a>
           </div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="ds-section home-library" id="research" aria-labelledby="research-heading">
-      <div class="ds-wrap">
-        <header class="ds-section-header home-library-head"><div><p class="home-eyebrow">READ · LEARN · EXPLORE</p><h2 class="ds-section-title" id="research-heading"><span class="en">Research library</span><span class="zh">研究与知识库</span></h2></div><a class="home-feature-all" href="/blog/research/"><span class="en">Browse all research</span><span class="zh">浏览完整归档</span> ↗</a></header>
-        <button type="button" class="qf-trigger qf-wide" data-quick-find hidden aria-label="Search research / 搜索论文" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><span class="en">Search papers, topics or dates…</span><span class="zh">搜索论文、研究方向、arXiv ID 或日期…</span><kbd>Ctrl / ⌘ K</kbd></button>
-        <div id="recent-research" class="home-recent-list" hidden aria-label="Recent research notes"></div>
-        <div class="home-resource-grid">
-          <a href="/blog/research/" class="home-resource"><span class="home-resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a1 1 0 0 1 1-1h10l5 5v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M14 4v6h6M8 14h8M8 17h6"/></svg></span><div><h3><span class="en">Research notes</span><span class="zh">论文精读</span></h3><p><span class="en">Methods, figures, benchmarks</span><span class="zh">方法、原图、实验与复现</span></p></div><span class="home-resource-arrow" aria-hidden="true">↗</span></a>
-          <a href="/blog/" class="home-resource"><span class="home-resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 12h8M8 15h5"/></svg></span><div><h3><span class="en">Technical blog</span><span class="zh">技术博客</span></h3><p><span class="en">Notes and engineering practice</span><span class="zh">学习笔记与工程实践</span></p></div><span class="home-resource-arrow" aria-hidden="true">↗</span></a>
-          <a href="/ai-frontier-trends/" class="home-resource"><span class="home-resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-9M15 6h6v6"/></svg></span><div><h3><span class="en">AI frontier</span><span class="zh">AI 前沿趋势</span></h3><p><span class="en">Models, research and industry</span><span class="zh">模型、研究与产业动态</span></p></div><span class="home-resource-arrow" aria-hidden="true">↗</span></a>
         </div>
+        <figure class="research-plate" aria-label="Selected research figures">
+          <div class="plate-header"><span><span class="en">Research in images</span><span class="zh">以图见研究</span></span><span class="plate-range">2020 — 2025</span></div>
+          <a class="plate-main" href="#pub-deedsr"><div class="plate-image"><img src="assets/img/deedsr.jpg" alt="DeeDSR visual comparisons under different degradations" loading="eager" decoding="async"></div><div class="plate-caption"><strong>DeeDSR</strong><span><span class="en">Diffusion · restoration</span><span class="zh">扩散模型 · 图像恢复</span></span></div></a>
+          <div class="plate-pair">
+            <a href="#pub-itsrn-pp"><div class="plate-image"><img src="assets/img/itsrnpp.jpg" alt="ITSRN++ continuous super-resolution visual comparison" loading="eager" decoding="async"></div><div class="plate-caption"><strong>ITSRN++</strong><span><span class="en">Resolution</span><span class="zh">超分辨率</span></span></div></a>
+            <a href="#pub-scab"><div class="plate-image"><img src="assets/img/scab.jpg" alt="SCAB superpixel-based aggregation architecture" loading="eager" decoding="async"></div><div class="plate-caption"><strong>SCAB</strong><span><span class="en">Compression</span><span class="zh">图像压缩</span></span></div></a>
+          </div>
+          <figcaption><span class="en">Original figures from selected publications. Explore the papers below.</span><span class="zh">代表性论文原图。点击图片查看对应研究。</span></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -116,10 +93,11 @@
     <section id="papers" class="ds-section block">
       <div class="ds-wrap">
         <header class="ds-section-header">
-          <h2 class="ds-section-title"><span class="en">Selected publications</span><span class="zh">代表性论文</span></h2>
+          <div><h2 class="ds-section-title"><span class="en">Selected publications</span><span class="zh">代表性论文</span></h2><p class="section-description"><span class="en">Image restoration, compression and visual representation, 2020–2025.</span><span class="zh">图像恢复、压缩与视觉表示，2020–2025。</span></p></div>
           <a class="ds-btn-link h-aside" href="https://scholar.google.com/citations?user=Pbmzy08AAAAJ" target="_blank" rel="noopener"><span class="en">full list on Google Scholar</span><span class="zh">完整列表见 Google Scholar</span></a>
         </header>
 
+        <div class="publication-grid">
         <article class="pub ds-card" id="pub-itsrn-pp">
           <button class="thumb zoom" type="button" data-full="assets/img/itsrnpp.jpg" aria-label="Enlarge figure"><img src="assets/img/itsrnpp.jpg" width="464" height="290" alt="ITSRN++ visual comparison of continuous magnification up to x64.7" loading="lazy"></button>
           <div class="pub-body">
@@ -215,6 +193,32 @@
             <p class="pills"><a class="ds-btn-link" href="https://jcst.ict.ac.cn/fileup/1000-9000/PDF/2020-3-6-0270.pdf" target="_blank" rel="noopener">Paper</a></p>
           </div>
         </article>
+        </div>
+      </div>
+    </section>
+
+<section class="ds-section home-library" id="research" aria-labelledby="research-heading">
+      <div class="ds-wrap">
+        <header class="ds-section-header home-library-head"><div><h2 class="ds-section-title" id="research-heading"><span class="en">Research notes</span><span class="zh">研究笔记</span></h2><p class="section-description"><span class="en">Curated papers, original figures, verified evidence and reproducible ideas.</span><span class="zh">每日精选 · 原论文图表、实验证据与可复验思路。</span></p></div><a class="home-feature-all" href="/blog/research/"><span class="en">Browse all issues</span><span class="zh">浏览完整归档</span> ↗</a></header>
+        <div class="journal-grid"><aside class="home-research-feature" aria-labelledby="latest-research-heading">
+          <div class="home-feature-top"><span class="home-feature-label"><span class="home-dot"></span><span class="en">Latest issue</span><span class="zh">最新一期</span></span></div>
+          <div id="featured-research">
+            <div class="home-feature-visual" id="featured-visual" hidden><a id="featured-figure-link" href="/blog/research/"><img id="featured-image" alt="" width="560" height="260" loading="eager" decoding="async"></a><p id="featured-caption" class="home-figure-caption"></p></div>
+            <p class="home-feature-date" id="featured-date"><span class="en">Curated technical reading</span><span class="zh">研究精读</span></p>
+            <h2 id="latest-research-heading"><a id="featured-title" href="/blog/research/"><span class="en">Generative models, examined in depth.</span><span class="zh">生成模型研究 · 每日论文精选</span></a></h2>
+            
+            <div class="home-feature-tags" id="featured-tags"></div>
+            <a class="home-feature-cta" id="featured-link" href="/blog/research/"><span class="en">Read research notes</span><span class="zh">阅读论文精选</span><span aria-hidden="true">→</span></a>
+          </div>
+        </aside><div class="journal-side">
+        <button type="button" class="qf-trigger qf-wide" data-quick-find hidden aria-label="Search research / 搜索论文" aria-keyshortcuts="Control+K Meta+K"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><span class="en">Search papers or IDs…</span><span class="zh">搜索论文、arXiv ID…</span><kbd>Ctrl / ⌘ K</kbd></button>
+        <h3 class="recent-heading"><span class="en">Recent issues</span><span class="zh">近期精选</span></h3>
+        <div id="recent-research" class="home-recent-list" hidden aria-label="Recent research notes"></div>
+        <div class="home-resource-grid">
+          
+          <a href="/blog/" class="home-resource"><span class="home-resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 12h8M8 15h5"/></svg></span><div><h3><span class="en">Technical blog</span><span class="zh">技术博客</span></h3><p><span class="en">Notes and engineering practice</span><span class="zh">学习笔记与工程实践</span></p></div><span class="home-resource-arrow" aria-hidden="true">↗</span></a>
+          <a href="/ai-frontier-trends/" class="home-resource"><span class="home-resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-9M15 6h6v6"/></svg></span><div><h3><span class="en">AI frontier</span><span class="zh">AI 前沿趋势</span></h3><p><span class="en">Models, research and industry</span><span class="zh">模型、研究与产业动态</span></p></div><span class="home-resource-arrow" aria-hidden="true">↗</span></a>
+        </div></div></div>
       </div>
     </section>
 
@@ -256,7 +260,7 @@
         </header>
         <ul class="news ds-card">
           <li><time>2025.06</time><span class="en">Joined the <strong>AI Research Institute, Hithink RoyalFlush</strong> (同花顺).</span><span class="zh">加入<strong>同花顺 AI 研究院</strong>。</span></li>
-          <li><time>2024.11</time><span class="en"><strong>ITSRN++</strong> published in <em>Displays</em> (Elsevier), vol. 86.</span><span class="zh"><strong>ITSRN++</strong> 发表于 <em>Displays</em>（Elsevier）第 86 卷。</span></li>
+          <li><time>2025.01</time><span class="en"><strong>ITSRN++</strong> published in <em>Displays</em> (Elsevier), vol. 86.</span><span class="zh"><strong>ITSRN++</strong> 发表于 <em>Displays</em>（Elsevier）第 86 卷。</span></li>
           <li class="top"><time>2024.08</time><span><span class="ds-tag conf">IJCAI 2024</span><span class="en"><strong>SCAB</strong> on efficient screen-content image compression, presented in Jeju.</span><span class="zh"><strong>SCAB</strong>：高效屏幕内容图像压缩（济州）。</span></span></li>
           <li><time>2024.06</time><span class="en">PhD from Tianjin University; joined Kunlun Tech (昆仑万维).</span><span class="zh">天津大学博士毕业，加入昆仑万维。</span></li>
           <li><time>2024.03</time><span class="en"><strong>DeeDSR</strong> submitted to arXiv.</span><span class="zh"><strong>DeeDSR</strong> 提交至 arXiv。</span></li>
